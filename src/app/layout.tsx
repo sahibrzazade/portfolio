@@ -1,9 +1,21 @@
 import type { Metadata } from 'next';
+
+import { site } from '@/content/site';
+
 import './globals.css';
 
 export const metadata: Metadata = {
-  title: 'Portfolio',
-  description: 'Personal developer portfolio.',
+  metadataBase: new URL(site.url),
+  title: site.title,
+  description: site.description,
+  authors: [{ name: site.author }],
+  openGraph: {
+    type: 'website',
+    url: '/',
+    title: site.title,
+    description: site.description,
+    siteName: site.author,
+  },
 };
 
 export default function RootLayout({ children }: LayoutProps<'/'>) {
