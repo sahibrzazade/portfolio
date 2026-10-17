@@ -16,3 +16,8 @@ export const site: SiteMetadata = {
     'Portfolio of Sahib Rzazade: selected projects, experience and skills.',
   author: 'Sahib Rzazade',
 };
+
+/** Short UI labels used by interactive controls. */
+export const ui = {
+  themeToggle: 'dark mode',
+};
