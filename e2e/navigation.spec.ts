@@ -1,7 +1,7 @@
 import { expect, test, type Page } from '@playwright/test';
 
 import { profile } from '../src/content/profile';
-import { nav, ui } from '../src/content/site';
+import { nav, sections, ui } from '../src/content/site';
 
 /**
  * Pads the page so every section can scroll to the very top; otherwise a short
@@ -50,7 +50,7 @@ test('hero shows name, title and the projects CTA', async ({ page }) => {
   await expect(page.getByText(profile.title, { exact: true })).toBeVisible();
   await expect(
     page.getByRole('link', { name: ui.hero.projectsCta }),
-  ).toHaveAttribute('href', `#${ui.hero.projectsTarget}`);
+  ).toHaveAttribute('href', `#${sections.projects.id}`);
 });
 
 test('CV link renders only when a CV path is set', async ({ page }) => {

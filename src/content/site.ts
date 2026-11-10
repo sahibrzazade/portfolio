@@ -28,10 +28,11 @@ export type SectionMeta = {
 
 export const sections = {
   about: { id: 'about', title: 'About', command: 'cat about.md' },
+  projects: { id: 'projects', title: 'Projects', command: 'ls projects/' },
 } satisfies Record<string, SectionMeta>;
 
 /** Header navigation, in page order. Add an entry when its section lands. */
-export const nav: SectionMeta[] = [sections.about];
+export const nav: SectionMeta[] = [sections.about, sections.projects];
 
 /** Short UI labels used by interactive controls. */
 export const ui = {
@@ -41,7 +42,17 @@ export const ui = {
     windowTitle: '~/portfolio — zsh',
     command: 'whoami',
     projectsCta: 'View projects',
-    projectsTarget: 'projects',
     cvCta: 'Download CV',
+  },
+  projectCard: {
+    stackLabel: 'Tech stack',
+    /** Accessible name for the `+N` overflow badge. */
+    moreTech: (count: number, labels: string[]) =>
+      `${count} more: ${labels.join(', ')}`,
+    previewCommand: 'open',
+    noPreview: 'no preview yet',
+    demo: 'Demo',
+    code: 'Code',
+    newTab: '(opens in a new tab)',
   },
 };

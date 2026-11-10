@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs';
 
 import { describe, expect, it } from 'vitest';
 
-import { contrastRatio } from '@/lib/contrast';
+import { CARD_BACKGROUNDS, contrastRatio } from '@/lib/contrast';
 
 const css = readFileSync(
   new URL('../../src/app/globals.css', import.meta.url),
@@ -44,5 +44,9 @@ describe.each(['light', 'dark'] as const)('%s theme tokens', (theme) => {
     expect(
       contrastRatio(tokens[text], tokens[background]),
     ).toBeGreaterThanOrEqual(minimum);
+  });
+
+  it('matches CARD_BACKGROUNDS used for icon contrast', () => {
+    expect(tokens.card?.toLowerCase()).toBe(CARD_BACKGROUNDS[theme]);
   });
 });

@@ -1,6 +1,45 @@
 import { describe, expect, it } from 'vitest';
 
-import { contrastRatio, relativeLuminance } from '@/lib/contrast';
+import {
+  brandColors,
+  CARD_BACKGROUNDS,
+  contrastRatio,
+  MIN_ICON_CONTRAST,
+  relativeLuminance,
+} from '@/lib/contrast';
+
+describe('brandColors', () => {
+  it('keeps black logos on light cards only', () => {
+    expect(brandColors('000000')).toEqual({ light: '#000000' });
+  });
+
+  it('keeps bright logos on dark cards only', () => {
+    expect(brandColors('#61DAFB')).toEqual({ dark: '#61DAFB' });
+  });
+
+  it('keeps mid-tone logos in both themes', () => {
+    expect(brandColors('3178C6')).toEqual({
+      light: '#3178C6',
+      dark: '#3178C6',
+    });
+  });
+
+  it('drops a color that equals the card background', () => {
+    expect(brandColors(CARD_BACKGROUNDS.dark)).not.toHaveProperty('dark');
+  });
+
+  it('only returns colors that meet the minimum contrast', () => {
+    for (const hex of ['000000', 'FFFFFF', '00FF74', 'DD2C00', '2D3748']) {
+      for (const [theme, color] of Object.entries(brandColors(hex))) {
+        const background =
+          CARD_BACKGROUNDS[theme as keyof typeof CARD_BACKGROUNDS];
+        expect(contrastRatio(color, background)).toBeGreaterThanOrEqual(
+          MIN_ICON_CONTRAST,
+        );
+      }
+    }
+  });
+});
 
 describe('relativeLuminance', () => {
   it('returns 0 for black and 1 for white', () => {
