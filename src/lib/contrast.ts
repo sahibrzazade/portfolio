@@ -18,6 +18,42 @@ export function relativeLuminance(hex: string): number {
   return 0.2126 * r + 0.7152 * g + 0.0722 * b;
 }
 
+/** Minimum contrast for a brand-colored icon (WCAG non-text contrast). */
+export const MIN_ICON_CONTRAST = 3;
+
+/**
+ * `--card` per theme; must match `globals.css` (enforced by a unit test).
+ * Duplicated here because icon colors are decided at build time.
+ */
+export const CARD_BACKGROUNDS = {
+  light: '#ffffff',
+  dark: '#18181b',
+} as const;
+
+export type BrandColors = Partial<
+  Record<keyof typeof CARD_BACKGROUNDS, string>
+>;
+
+/**
+ * Brand color per theme, only where it reaches `MIN_ICON_CONTRAST` on the card
+ * background; a missing theme means the icon stays monochrome there.
+ */
+export function brandColors(hex: string): BrandColors {
+  const color = hex.startsWith('#') ? hex : `#${hex}`;
+  const result: BrandColors = {};
+
+  for (const [theme, background] of Object.entries(CARD_BACKGROUNDS) as [
+    keyof typeof CARD_BACKGROUNDS,
+    string,
+  ][]) {
+    if (contrastRatio(color, background) >= MIN_ICON_CONTRAST) {
+      result[theme] = color;
+    }
+  }
+
+  return result;
+}
+
 /** WCAG 2.x contrast ratio between two hex colors (1–21). */
 export function contrastRatio(a: string, b: string): number {
   const [lighter, darker] = [relativeLuminance(a), relativeLuminance(b)].sort(
