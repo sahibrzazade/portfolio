@@ -21,7 +21,7 @@ export function ProjectCard({ project }: { project: Project }) {
   ].filter((link): link is { href: string; label: string } => !!link.href);
 
   return (
-    <article className="group/card flex w-full flex-col rounded-md border border-border bg-card transition-[border-color,translate] focus-within:border-accent hover:border-accent motion-safe:hover:-translate-y-0.5">
+    <article className="group/card flex w-full flex-col rounded-md border border-border bg-card transition-[border-color,translate] focus-within:border-accent hover:border-accent motion-full:hover:-translate-y-0.5">
       <div className="relative aspect-[16/10] overflow-hidden rounded-t-md border-b border-border bg-muted">
         {project.image ? (
           <Image

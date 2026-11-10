@@ -22,7 +22,18 @@ import { motionTokens as t } from '@/lib/motion';
  * only at runtime, so no-JS visitors and crawlers see everything. Rebuilds
  * when the motion mode changes.
  */
-export function Reveal({ children }: { children: ReactNode }) {
+export function Reveal({
+  children,
+  stagger = false,
+}: {
+  children: ReactNode;
+  /**
+   * Animate the `[data-reveal-item]` descendants one after another instead of
+   * the wrapper itself. Full mode uses `grid: 'auto'` so a CSS grid reveals
+   * row by row; reduced mode fades them all at once (no stagger).
+   */
+  stagger?: boolean;
+}) {
   const scope = useRef<HTMLDivElement>(null);
   const { motion } = useMotion();
 
@@ -32,9 +43,16 @@ export function Reveal({ children }: { children: ReactNode }) {
       if (!el) return;
 
       const full = motion === 'full';
-      gsap.from(el, {
+      const targets = stagger
+        ? gsap.utils.toArray<HTMLElement>('[data-reveal-item]', el)
+        : el;
+      gsap.from(targets, {
         opacity: 0,
         ...(full && { y: t.riseY }),
+        ...(full &&
+          stagger && {
+            stagger: { each: t.staggerStep, from: 'start', grid: 'auto' },
+          }),
         duration: full ? t.revealDuration : t.reducedFadeDuration,
         ease: full ? t.revealEase : t.reducedEase,
         scrollTrigger: {
@@ -44,7 +62,7 @@ export function Reveal({ children }: { children: ReactNode }) {
         },
       });
     },
-    { scope, dependencies: [motion], revertOnUpdate: true },
+    { scope, dependencies: [motion, stagger], revertOnUpdate: true },
   );
 
   return <div ref={scope}>{children}</div>;

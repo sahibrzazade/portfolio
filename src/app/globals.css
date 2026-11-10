@@ -2,6 +2,22 @@
 
 @custom-variant dark (&:where([data-theme='dark'], [data-theme='dark'] *));
 
+/*
+ * `motion-full:` applies only in full-motion mode: `data-motion="full"`, or,
+ * without JS (no attribute), when the OS doesn't ask for reduced motion. Use it
+ * for movement such as hover lifts; colour feedback stays unconditional.
+ */
+@custom-variant motion-full {
+  &:where([data-motion='full'] *) {
+    @slot;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    &:where(:root:not([data-motion]) *) {
+      @slot;
+    }
+  }
+}
+
 /* Dark is the default theme; the pre-paint script may switch to light. */
 :root,
 [data-theme='dark'] {

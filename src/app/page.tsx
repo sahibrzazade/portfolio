@@ -13,9 +13,7 @@ export default function Home() {
       <Reveal>
         <About />
       </Reveal>
-      <Reveal>
-        <Projects />
-      </Reveal>
+      <Projects />
       <Reveal>
         <Experience />
       </Reveal>
