@@ -17,7 +17,17 @@ export const site: SiteMetadata = {
   author: 'Sahib Rzazade',
 };
 
+export type NavItem = {
+  /** Id of the target section; the link points to `#<id>`. */
+  id: string;
+  label: string;
+};
+
+/** Header navigation, in page order. Add an entry when its section lands. */
+export const nav: NavItem[] = [{ id: 'about', label: 'About' }];
+
 /** Short UI labels used by interactive controls. */
 export const ui = {
   themeToggle: 'dark mode',
+  navLabel: 'Sections',
 };
