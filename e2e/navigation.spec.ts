@@ -43,13 +43,15 @@ test('page exposes semantic landmarks', async ({ page }) => {
 
 test('hero shows name, title and the projects CTA', async ({ page }) => {
   await page.goto('/');
+  // The hero section is labelled by its h1 (the owner's name).
+  const hero = page.getByRole('region', { name: profile.name });
 
   await expect(
-    page.getByRole('heading', { level: 1, name: profile.name }),
+    hero.getByRole('heading', { level: 1, name: profile.name }),
   ).toBeVisible();
-  await expect(page.getByText(profile.title, { exact: true })).toBeVisible();
+  await expect(hero.getByText(profile.title, { exact: true })).toBeVisible();
   await expect(
-    page.getByRole('link', { name: ui.hero.projectsCta }),
+    hero.getByRole('link', { name: ui.hero.projectsCta }),
   ).toHaveAttribute('href', `#${sections.projects.id}`);
 });
 

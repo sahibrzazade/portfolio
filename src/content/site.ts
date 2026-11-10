@@ -29,10 +29,21 @@ export type SectionMeta = {
 export const sections = {
   about: { id: 'about', title: 'About', command: 'cat about.md' },
   projects: { id: 'projects', title: 'Projects', command: 'ls projects/' },
+  experience: {
+    id: 'experience',
+    title: 'Experience',
+    command: 'cat experience.log',
+  },
+  skills: { id: 'skills', title: 'Skills', command: 'ls skills/' },
 } satisfies Record<string, SectionMeta>;
 
 /** Header navigation, in page order. Add an entry when its section lands. */
-export const nav: SectionMeta[] = [sections.about, sections.projects];
+export const nav: SectionMeta[] = [
+  sections.about,
+  sections.projects,
+  sections.experience,
+  sections.skills,
+];
 
 /** Short UI labels used by interactive controls. */
 export const ui = {
@@ -54,5 +65,8 @@ export const ui = {
     demo: 'Demo',
     code: 'Code',
     newTab: '(opens in a new tab)',
+  },
+  experience: {
+    present: 'Present',
   },
 };
