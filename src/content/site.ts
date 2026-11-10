@@ -30,4 +30,11 @@ export const nav: NavItem[] = [{ id: 'about', label: 'About' }];
 export const ui = {
   themeToggle: 'dark mode',
   navLabel: 'Sections',
+  hero: {
+    windowTitle: '~/portfolio — zsh',
+    command: 'whoami',
+    projectsCta: 'View projects',
+    projectsTarget: 'projects',
+    cvCta: 'Download CV',
+  },
 };
