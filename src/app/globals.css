@@ -45,12 +45,12 @@
   --font-mono: var(--font-jetbrains-mono), ui-monospace, monospace;
 }
 
-/* Keeps anchor targets clear of the sticky header (two rows below `sm`). */
+/* Keeps anchor targets clear of the sticky header (two rows below `lg`). */
 html {
   scroll-padding-top: 7.5rem;
 }
 
-@media (width >= 40rem) {
+@media (width >= 64rem) {
   html {
     scroll-padding-top: 4.5rem;
   }

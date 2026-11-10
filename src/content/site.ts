@@ -35,6 +35,7 @@ export const sections = {
     command: 'cat experience.log',
   },
   skills: { id: 'skills', title: 'Skills', command: 'ls skills/' },
+  contact: { id: 'contact', title: 'Contact', command: 'cat contact.txt' },
 } satisfies Record<string, SectionMeta>;
 
 /** Header navigation, in page order. Add an entry when its section lands. */
@@ -43,6 +44,7 @@ export const nav: SectionMeta[] = [
   sections.projects,
   sections.experience,
   sections.skills,
+  sections.contact,
 ];
 
 /** Short UI labels used by interactive controls. */
@@ -68,5 +70,12 @@ export const ui = {
   },
   experience: {
     present: 'Present',
+  },
+  contact: {
+    // PLACEHOLDER: final call to action
+    intro:
+      'Open to new opportunities and collaborations. The fastest way to reach me is email.',
+    emailLabel: 'email',
+    locationLabel: 'location',
   },
 };
