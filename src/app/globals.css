@@ -2,6 +2,22 @@
 
 @custom-variant dark (&:where([data-theme='dark'], [data-theme='dark'] *));
 
+/*
+ * `motion-full:` applies only in full-motion mode: `data-motion="full"`, or,
+ * without JS (no attribute), when the OS doesn't ask for reduced motion. Use it
+ * for movement such as hover lifts; colour feedback stays unconditional.
+ */
+@custom-variant motion-full {
+  &:where([data-motion='full'] *) {
+    @slot;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    &:where(:root:not([data-motion]) *) {
+      @slot;
+    }
+  }
+}
+
 /* Dark is the default theme; the pre-paint script may switch to light. */
 :root,
 [data-theme='dark'] {
@@ -68,6 +84,25 @@ html[data-motion='full'] {
 @media (prefers-reduced-motion: no-preference) {
   html:not([data-motion]) {
     scroll-behavior: smooth;
+  }
+}
+
+/*
+ * Hero entrance targets are above the fold, so they are hidden before first
+ * paint to avoid a flash of the final state before GSAP runs. Only while
+ * `data-motion` is set (the pre-paint script ran): without JS everything stays
+ * visible. Safety net: if GSAP never takes over (bundle failed, error), the
+ * fallback animation reveals them after 3s. GSAP's inline styles win before
+ * that; afterwards both agree on opacity 1.
+ */
+html[data-motion] :is([data-hero-command], [data-hero-reveal]) {
+  opacity: 0;
+  animation: motion-fallback-reveal 0.2s 3s forwards;
+}
+
+@keyframes motion-fallback-reveal {
+  to {
+    opacity: 1;
   }
 }
 

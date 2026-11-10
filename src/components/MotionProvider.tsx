@@ -5,7 +5,8 @@ import { createContext, useContext, useSyncExternalStore } from 'react';
 import { MOTION_STORAGE_KEY, type Motion } from '@/lib/preferences-script';
 
 type MotionContextValue = {
-  motion: Motion;
+  /** `null` while hydrating: the real mode isn't readable yet. */
+  motion: Motion | null;
   setMotion: (next: Motion) => void;
 };
 
@@ -27,8 +28,13 @@ function getMotion(): Motion {
     : 'full';
 }
 
-function getServerMotion(): Motion {
-  return 'full';
+/**
+ * Also used for the hydration render. Returning a concrete mode here would
+ * let animations start in that mode for one commit before the client value
+ * arrives (e.g. typing and rising in `reduced`), so it is `null` instead.
+ */
+function getServerMotion(): null {
+  return null;
 }
 
 function setMotion(next: Motion) {
@@ -45,7 +51,11 @@ function setMotion(next: Motion) {
  * Components re-render when it changes, so GSAP animations can rebuild.
  */
 export function MotionProvider({ children }: { children: React.ReactNode }) {
-  const motion = useSyncExternalStore(subscribe, getMotion, getServerMotion);
+  const motion = useSyncExternalStore<Motion | null>(
+    subscribe,
+    getMotion,
+    getServerMotion,
+  );
 
   return (
     <MotionContext.Provider value={{ motion, setMotion }}>

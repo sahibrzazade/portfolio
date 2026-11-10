@@ -22,4 +22,28 @@ describe('lib/gsap', () => {
     expect(lib.ScrollTrigger).toBe(ScrollTrigger);
     expect(lib.useGSAP).toBe(useGSAP);
   });
+
+  it('refreshes ScrollTrigger once fonts are ready', async () => {
+    const { refreshScrollTriggersWhenFontsLoad } = await import('@/lib/gsap');
+    const refresh = vi
+      .spyOn(ScrollTrigger, 'refresh')
+      .mockImplementation(() => {});
+    let resolveFonts!: () => void;
+    const fonts = {
+      ready: new Promise<void>((resolve) => (resolveFonts = resolve)),
+    } as unknown as FontFaceSet;
+
+    const done = refreshScrollTriggersWhenFontsLoad({ fonts });
+    expect(refresh).not.toHaveBeenCalled();
+
+    resolveFonts();
+    await done;
+    expect(refresh).toHaveBeenCalledOnce();
+  });
+
+  it('does nothing without a document', async () => {
+    const { refreshScrollTriggersWhenFontsLoad } = await import('@/lib/gsap');
+
+    expect(refreshScrollTriggersWhenFontsLoad(null)).toBeUndefined();
+  });
 });
