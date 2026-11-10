@@ -12,4 +12,21 @@ import { TextPlugin } from 'gsap/TextPlugin';
  */
 gsap.registerPlugin(useGSAP, ScrollTrigger, TextPlugin);
 
+/**
+ * Web fonts swap in after first layout and shift everything below them, which
+ * leaves ScrollTrigger's cached start/end positions stale (a trigger that
+ * never fires keeps its content at opacity 0). Recalculate once fonts settle.
+ */
+export function refreshScrollTriggersWhenFontsLoad(
+  doc: Pick<Document, 'fonts'> | null = typeof document === 'undefined'
+    ? null
+    : document,
+): Promise<void> | undefined {
+  return doc?.fonts?.ready.then(() => {
+    ScrollTrigger.refresh();
+  });
+}
+
+refreshScrollTriggersWhenFontsLoad();
+
 export { gsap, ScrollTrigger, TextPlugin, useGSAP };
