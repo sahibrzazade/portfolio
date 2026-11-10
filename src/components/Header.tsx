@@ -30,7 +30,7 @@ export function Header() {
                   href={`#${item.id}`}
                   className={`flex min-h-11 items-center rounded px-3 font-mono text-sm text-muted-foreground transition-colors hover:text-foreground ${focusRing}`}
                 >
-                  {item.label}
+                  {item.title}
                 </a>
               </li>
             ))}
