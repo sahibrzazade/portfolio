@@ -45,14 +45,24 @@
   --font-mono: var(--font-jetbrains-mono), ui-monospace, monospace;
 }
 
-/* Keeps anchor targets clear of the sticky header (two rows below `sm`). */
+/* Keeps anchor targets clear of the sticky header (two rows below `lg`). */
 html {
   scroll-padding-top: 7.5rem;
 }
 
-@media (width >= 40rem) {
+@media (width >= 64rem) {
   html {
     scroll-padding-top: 4.5rem;
+  }
+}
+
+/*
+ * Smooth in-page anchor scrolling, unless the OS asks for reduced motion.
+ * T9 will also tie this to the site's own reduce-motion toggle (data-motion).
+ */
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
   }
 }
 

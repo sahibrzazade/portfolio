@@ -21,7 +21,7 @@ export function Header() {
 
         <nav
           aria-label={ui.navLabel}
-          className="order-last -mx-4 w-[calc(100%+2rem)] overflow-x-auto border-t border-border px-1 sm:order-none sm:mx-0 sm:w-auto sm:border-0 sm:px-0"
+          className="order-last -mx-4 w-[calc(100%+2rem)] overflow-x-auto border-t border-border px-1 sm:-mx-6 sm:w-[calc(100%+3rem)] sm:px-3 lg:order-none lg:mx-0 lg:w-auto lg:border-0 lg:px-0"
         >
           <ul className="flex gap-1">
             {nav.map((item) => (

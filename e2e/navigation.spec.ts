@@ -98,3 +98,22 @@ test.describe('anchors', () => {
     });
   }
 });
+
+// The header wraps to two rows below `lg`; tablet widths sit right at that edge.
+for (const width of [768, 1024]) {
+  test.describe(`anchors at ${width}px`, () => {
+    test.skip(({ isMobile }) => isMobile, 'desktop project covers widths');
+    test.use({ viewport: { width, height: 900 } });
+    test.beforeEach(({ page }) => padPageBottom(page));
+
+    for (const item of nav) {
+      test(`deep link /#${item.id} lands below the sticky header`, async ({
+        page,
+      }) => {
+        await page.goto(`/#${item.id}`);
+
+        await expectSectionJustBelowHeader(page, item.id);
+      });
+    }
+  });
+}
