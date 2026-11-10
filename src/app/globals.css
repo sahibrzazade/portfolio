@@ -71,6 +71,25 @@ html[data-motion='full'] {
   }
 }
 
+/*
+ * Hero entrance targets are above the fold, so they are hidden before first
+ * paint to avoid a flash of the final state before GSAP runs. Only while
+ * `data-motion` is set (the pre-paint script ran): without JS everything stays
+ * visible. Safety net: if GSAP never takes over (bundle failed, error), the
+ * fallback animation reveals them after 3s. GSAP's inline styles win before
+ * that; afterwards both agree on opacity 1.
+ */
+html[data-motion] :is([data-hero-command], [data-hero-reveal]) {
+  opacity: 0;
+  animation: motion-fallback-reveal 0.2s 3s forwards;
+}
+
+@keyframes motion-fallback-reveal {
+  to {
+    opacity: 1;
+  }
+}
+
 body {
   background-color: var(--background);
   color: var(--foreground);

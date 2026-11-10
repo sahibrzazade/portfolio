@@ -1,3 +1,4 @@
+import { HeroMotion } from '@/components/ui/HeroMotion';
 import { profile } from '@/content/profile';
 import { sections, ui } from '@/content/site';
 
@@ -22,48 +23,58 @@ export function Hero() {
           </span>
         </div>
 
-        <div className="space-y-5 p-6 sm:p-10">
-          <p className="font-mono text-sm text-muted-foreground">
-            <span aria-hidden="true" className="text-accent">
-              ${' '}
-            </span>
-            {hero.command}
-          </p>
-
-          <div className="space-y-2">
-            <h1
-              id="hero-title"
-              className="text-4xl font-semibold tracking-tight sm:text-6xl"
-            >
-              {profile.name}
-            </h1>
-            <p className="font-mono text-lg text-accent sm:text-xl">
-              {profile.title}
+        <HeroMotion>
+          <div className="space-y-5 p-6 sm:p-10">
+            <p className="font-mono text-sm text-muted-foreground">
+              <span aria-hidden="true" className="text-accent">
+                ${' '}
+              </span>
+              <span data-hero-command>{hero.command}</span>
+              <span
+                data-hero-cursor
+                aria-hidden="true"
+                className="ml-0.5 hidden h-4 w-2 translate-y-0.5 bg-accent"
+              />
             </p>
-          </div>
 
-          <p className="max-w-2xl text-base text-muted-foreground sm:text-lg">
-            {profile.tagline}
-          </p>
-
-          <div className="flex flex-wrap gap-3 pt-2">
-            <a
-              href={`#${sections.projects.id}`}
-              className={`${button} bg-accent text-accent-foreground hover:opacity-90`}
-            >
-              {hero.projectsCta}
-            </a>
-            {profile.cvPath !== null && (
-              <a
-                href={profile.cvPath}
-                download
-                className={`${button} border border-border hover:border-accent`}
+            <div data-hero-reveal className="space-y-2">
+              <h1
+                id="hero-title"
+                className="text-4xl font-semibold tracking-tight sm:text-6xl"
               >
-                {hero.cvCta}
+                {profile.name}
+              </h1>
+              <p className="font-mono text-lg text-accent sm:text-xl">
+                {profile.title}
+              </p>
+            </div>
+
+            <p
+              data-hero-reveal
+              className="max-w-2xl text-base text-muted-foreground sm:text-lg"
+            >
+              {profile.tagline}
+            </p>
+
+            <div data-hero-reveal className="flex flex-wrap gap-3 pt-2">
+              <a
+                href={`#${sections.projects.id}`}
+                className={`${button} bg-accent text-accent-foreground hover:opacity-90`}
+              >
+                {hero.projectsCta}
               </a>
-            )}
+              {profile.cvPath !== null && (
+                <a
+                  href={profile.cvPath}
+                  download
+                  className={`${button} border border-border hover:border-accent`}
+                >
+                  {hero.cvCta}
+                </a>
+              )}
+            </div>
           </div>
-        </div>
+        </HeroMotion>
       </div>
     </section>
   );
