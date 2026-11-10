@@ -44,4 +44,15 @@ export const ui = {
     projectsTarget: 'projects',
     cvCta: 'Download CV',
   },
+  projectCard: {
+    stackLabel: 'Tech stack',
+    /** Accessible name for the `+N` overflow badge. */
+    moreTech: (count: number, labels: string[]) =>
+      `${count} more: ${labels.join(', ')}`,
+    previewCommand: 'open',
+    noPreview: 'no preview yet',
+    demo: 'Demo',
+    code: 'Code',
+    newTab: '(opens in a new tab)',
+  },
 };
