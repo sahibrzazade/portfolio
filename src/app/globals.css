@@ -57,11 +57,16 @@ html {
 }
 
 /*
- * Smooth in-page anchor scrolling, unless the OS asks for reduced motion.
- * T9 will also tie this to the site's own reduce-motion toggle (data-motion).
+ * Smooth in-page anchor scrolling follows `data-motion` (set before paint from
+ * the stored choice or the OS setting). Without JS the attribute is absent and
+ * the OS media query decides.
  */
+html[data-motion='full'] {
+  scroll-behavior: smooth;
+}
+
 @media (prefers-reduced-motion: no-preference) {
-  html {
+  html:not([data-motion]) {
     scroll-behavior: smooth;
   }
 }

@@ -71,8 +71,30 @@ test.describe('smooth scrolling', () => {
     expect(await scrollBehavior(page)).toBe('smooth');
   });
 
+  // The motion mode is decided before paint, so the OS setting must be in
+  // place when the page loads.
   test('is off when the OS asks for reduced motion', async ({ page }) => {
     await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.reload();
     expect(await scrollBehavior(page)).toBe('auto');
+  });
+
+  test('follows the OS setting when JavaScript is disabled', async ({
+    browser,
+  }) => {
+    for (const reducedMotion of ['no-preference', 'reduce'] as const) {
+      const context = await browser.newContext({
+        javaScriptEnabled: false,
+        reducedMotion,
+      });
+      const page = await context.newPage();
+      await page.goto('/');
+
+      await expect(page.locator('html')).not.toHaveAttribute('data-motion');
+      expect(await scrollBehavior(page)).toBe(
+        reducedMotion === 'reduce' ? 'auto' : 'smooth',
+      );
+      await context.close();
+    }
   });
 });
