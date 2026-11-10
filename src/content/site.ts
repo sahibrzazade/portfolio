@@ -78,4 +78,8 @@ export const ui = {
     emailLabel: 'email',
     locationLabel: 'location',
   },
+  footer: {
+    builtWith: 'Built with Next.js and Tailwind CSS.',
+    backToTop: 'Back to top',
+  },
 };
