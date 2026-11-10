@@ -1,5 +1,5 @@
 import { profile } from '@/content/profile';
-import { ui } from '@/content/site';
+import { sections, ui } from '@/content/site';
 
 const focusRing =
   'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring';
@@ -48,7 +48,7 @@ export function Hero() {
 
           <div className="flex flex-wrap gap-3 pt-2">
             <a
-              href={`#${hero.projectsTarget}`}
+              href={`#${sections.projects.id}`}
               className={`${button} bg-accent text-accent-foreground hover:opacity-90`}
             >
               {hero.projectsCta}
