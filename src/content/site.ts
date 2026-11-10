@@ -34,6 +34,7 @@ export const sections = {
     title: 'Experience',
     command: 'cat experience.log',
   },
+  skills: { id: 'skills', title: 'Skills', command: 'ls skills/' },
 } satisfies Record<string, SectionMeta>;
 
 /** Header navigation, in page order. Add an entry when its section lands. */
@@ -41,6 +42,7 @@ export const nav: SectionMeta[] = [
   sections.about,
   sections.projects,
   sections.experience,
+  sections.skills,
 ];
 
 /** Short UI labels used by interactive controls. */
