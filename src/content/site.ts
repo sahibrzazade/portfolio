@@ -17,7 +17,31 @@ export const site: SiteMetadata = {
   author: 'Sahib Rzazade',
 };
 
+export type SectionMeta = {
+  /** Anchor id; links point to `#<id>`. */
+  id: string;
+  /** Heading text, also used as the nav label. */
+  title: string;
+  /** Terminal command shown above the heading, without the `$` prompt. */
+  command: string;
+};
+
+export const sections = {
+  about: { id: 'about', title: 'About', command: 'cat about.md' },
+} satisfies Record<string, SectionMeta>;
+
+/** Header navigation, in page order. Add an entry when its section lands. */
+export const nav: SectionMeta[] = [sections.about];
+
 /** Short UI labels used by interactive controls. */
 export const ui = {
   themeToggle: 'dark mode',
+  navLabel: 'Sections',
+  hero: {
+    windowTitle: '~/portfolio — zsh',
+    command: 'whoami',
+    projectsCta: 'View projects',
+    projectsTarget: 'projects',
+    cvCta: 'Download CV',
+  },
 };
