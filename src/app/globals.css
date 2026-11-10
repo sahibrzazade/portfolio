@@ -56,6 +56,16 @@ html {
   }
 }
 
+/*
+ * Smooth in-page anchor scrolling, unless the OS asks for reduced motion.
+ * T9 will also tie this to the site's own reduce-motion toggle (data-motion).
+ */
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
 body {
   background-color: var(--background);
   color: var(--foreground);
