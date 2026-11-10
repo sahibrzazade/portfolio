@@ -50,6 +50,7 @@ export const nav: SectionMeta[] = [
 /** Short UI labels used by interactive controls. */
 export const ui = {
   themeToggle: 'dark mode',
+  motionToggle: 'reduce motion',
   navLabel: 'Sections',
   hero: {
     windowTitle: '~/portfolio — zsh',

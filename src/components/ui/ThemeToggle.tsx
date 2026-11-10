@@ -2,6 +2,7 @@
 
 import { useSyncExternalStore } from 'react';
 
+import { MoonIcon, PreferenceToggle } from '@/components/ui/PreferenceToggle';
 import { ui } from '@/content/site';
 import {
   DEFAULT_THEME,
@@ -41,14 +42,11 @@ export function ThemeToggle() {
   }
 
   return (
-    <button
-      type="button"
-      aria-pressed={isDark}
-      onClick={toggle}
-      className="inline-flex min-h-11 items-center gap-2 rounded border border-border px-3 font-mono text-sm text-muted-foreground transition-colors hover:border-accent hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
-    >
-      <span aria-hidden="true">[{isDark ? 'x' : ' '}]</span>
-      {ui.themeToggle}
-    </button>
+    <PreferenceToggle
+      label={ui.themeToggle}
+      pressed={isDark}
+      onToggle={toggle}
+      icon={<MoonIcon />}
+    />
   );
 }
