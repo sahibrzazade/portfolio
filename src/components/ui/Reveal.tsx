@@ -11,7 +11,7 @@ import { motionTokens as t } from '@/lib/motion';
  * scroll-reveal preset).
  *
  * - full: opacity 0→1 and a small rise, `power1.out`
- * - reduced: opacity only, ≤ 200ms, never a transform
+ * - reduced: opacity only, ≤ 500ms, never a transform
  *
  * `toggleActions: 'play none none reverse'`: it plays when the top crosses
  * `top 90%` going down and reverses only when scrolling back up past that
@@ -40,7 +40,8 @@ export function Reveal({
   useGSAP(
     () => {
       const el = scope.current;
-      if (!el) return;
+      // Hydrating: wait for the real mode before setting any "from" state.
+      if (!el || !motion) return;
 
       const full = motion === 'full';
       const targets = stagger

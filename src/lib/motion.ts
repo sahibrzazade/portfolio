@@ -1,7 +1,7 @@
 /**
  * Shared motion tokens for every GSAP animation, so durations and easing stay
  * consistent. Values follow the ui-ux-pro-max "Subtle" scroll-reveal preset
- * and the SPEC limits (reduced fades ≤ 200ms, card stagger ≤ 0.06s).
+ * and the SPEC limits (reduced fades ≤ 500ms, card stagger ≤ 0.06s).
  */
 export const motionTokens = {
   /** Rise distance for reveals in full mode (px). Small, so it reads as a fade. */
@@ -10,7 +10,7 @@ export const motionTokens = {
   revealDuration: 0.35,
   revealEase: 'power1.out',
   /** Opacity-only fade in reduced mode (s). */
-  reducedFadeDuration: 0.2,
+  reducedFadeDuration: 0.5,
   reducedEase: 'none',
   /** Delay between staggered items in full mode (s). */
   staggerStep: 0.06,

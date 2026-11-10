@@ -26,7 +26,8 @@ export function HeroMotion({ children }: { children: ReactNode }) {
       const [command] = q('[data-hero-command]');
       const reveal = q('[data-hero-reveal]');
       const [cursor] = q('[data-hero-cursor]');
-      if (!command) return;
+      // Hydrating: wait for the real mode (CSS keeps the targets hidden).
+      if (!command || !motion) return;
 
       if (motion === 'reduced') {
         // Final text, no movement, no cursor: a short opacity fade only.
