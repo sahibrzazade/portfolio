@@ -4,7 +4,7 @@ import { Inter, JetBrains_Mono } from 'next/font/google';
 import { Footer } from '@/components/Footer';
 import { Header } from '@/components/Header';
 import { MotionProvider } from '@/components/MotionProvider';
-import { site } from '@/content/site';
+import { MAIN_CONTENT_ID, site, ui } from '@/content/site';
 import { DEFAULT_THEME, preferencesScript } from '@/lib/preferences-script';
 
 import './globals.css';
@@ -47,6 +47,13 @@ export default function RootLayout({ children }: LayoutProps<'/'>) {
         <script dangerouslySetInnerHTML={{ __html: preferencesScript }} />
       </head>
       <body className="flex min-h-full flex-col">
+        {/* First focusable element: lets keyboard users jump past the header. */}
+        <a
+          href={`#${MAIN_CONTENT_ID}`}
+          className="sr-only rounded bg-accent font-mono text-sm font-medium text-accent-foreground focus:not-sr-only focus:fixed focus:px-4 focus:py-2 focus:top-2 focus:left-2 focus:z-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+        >
+          {ui.skipLink}
+        </a>
         <MotionProvider>
           <Header />
           {children}

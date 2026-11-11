@@ -1,7 +1,7 @@
 import { expect, test, type Page } from '@playwright/test';
 
 import { profile } from '../src/content/profile';
-import { nav, sections, ui } from '../src/content/site';
+import { MAIN_CONTENT_ID, nav, sections, ui } from '../src/content/site';
 
 /**
  * Pads the page so every section can scroll to the very top; otherwise a short
@@ -117,3 +117,29 @@ for (const width of [768, 1024]) {
     }
   });
 }
+
+test('skip link is the first tab stop and moves focus to the content', async ({
+  page,
+}) => {
+  await page.goto('/');
+  const skip = page.getByRole('link', { name: ui.skipLink });
+  await expect(skip).not.toBeInViewport();
+
+  await page.keyboard.press('Tab');
+  await expect(skip).toBeFocused();
+  await expect(skip).toBeInViewport();
+  const box = await skip.boundingBox();
+  expect(box!.width).toBeGreaterThan(1);
+
+  await page.keyboard.press('Enter');
+  await expect(page.locator(`#${MAIN_CONTENT_ID}`)).toBeFocused();
+  await expect(skip).not.toBeInViewport();
+
+  // The next tab stop is inside the content, not back in the header.
+  await page.keyboard.press('Tab');
+  const inMain = await page.evaluate(
+    (id) => !!document.activeElement?.closest(`#${id}`),
+    MAIN_CONTENT_ID,
+  );
+  expect(inMain).toBe(true);
+});
