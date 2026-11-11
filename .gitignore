@@ -50,5 +50,8 @@ next-env.d.ts
 /blob-report/
 /playwright/.cache/
 
+# lighthouse reports (npm run lighthouse)
+/lighthouse/
+
 # graphify knowledge graph output
 /graphify-out/
