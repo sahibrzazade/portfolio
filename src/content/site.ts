@@ -38,6 +38,9 @@ export const sections = {
   contact: { id: 'contact', title: 'Contact', command: 'cat contact.txt' },
 } satisfies Record<string, SectionMeta>;
 
+/** Target of the skip-to-content link. */
+export const MAIN_CONTENT_ID = 'main-content';
+
 /** Header navigation, in page order. Add an entry when its section lands. */
 export const nav: SectionMeta[] = [
   sections.about,
@@ -49,6 +52,7 @@ export const nav: SectionMeta[] = [
 
 /** Short UI labels used by interactive controls. */
 export const ui = {
+  skipLink: 'Skip to content',
   themeToggle: 'dark mode',
   motionToggle: 'reduce motion',
   navLabel: 'Sections',
