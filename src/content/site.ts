@@ -7,8 +7,7 @@ export type SiteMetadata = {
 };
 
 export const site: SiteMetadata = {
-  // PLACEHOLDER: replace with the final *.vercel.app URL after first deploy
-  url: 'https://sahibrzazade-portfolio.vercel.app',
+  url: 'https://sahibrzazade-dev.vercel.app',
   // PLACEHOLDER: final role/title
   title: 'Sahib Rzazade — Software Developer',
   // PLACEHOLDER: final one-line pitch
