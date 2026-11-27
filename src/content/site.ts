@@ -7,7 +7,7 @@ export type SiteMetadata = {
 };
 
 export const site: SiteMetadata = {
-  url: 'https://sahibrzazade-portfolio.vercel.app',
+  url: 'https://sahibrzazade-dev.vercel.app',
   title: 'Sahib Rzazade — Software Developer',
   description:
     'Portfolio of Sahib Rzazade: selected projects, experience and skills.',
