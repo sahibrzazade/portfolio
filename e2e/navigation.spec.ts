@@ -55,17 +55,6 @@ test('hero shows name, title and the projects CTA', async ({ page }) => {
   ).toHaveAttribute('href', `#${sections.projects.id}`);
 });
 
-test('CV link renders only when a CV path is set', async ({ page }) => {
-  await page.goto('/');
-  const cv = page.getByRole('link', { name: ui.hero.cvCta });
-
-  if (profile.cvPath === null) {
-    await expect(cv).toHaveCount(0);
-  } else {
-    await expect(cv).toHaveAttribute('href', profile.cvPath);
-  }
-});
-
 /** Waits until the section has scrolled up to the header, then checks it is not covered. */
 async function expectSectionJustBelowHeader(page: Page, id: string) {
   await expect.poll(() => sectionClearance(page, id)).toBeLessThan(32);

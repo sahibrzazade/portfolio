@@ -63,15 +63,6 @@ export function Hero() {
               >
                 {hero.projectsCta}
               </a>
-              {profile.cvPath !== null && (
-                <a
-                  href={profile.cvPath}
-                  download
-                  className={`${button} border border-border hover:border-accent`}
-                >
-                  {hero.cvCta}
-                </a>
-              )}
             </div>
           </div>
         </HeroMotion>
