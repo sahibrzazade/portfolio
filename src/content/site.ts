@@ -7,11 +7,8 @@ export type SiteMetadata = {
 };
 
 export const site: SiteMetadata = {
-  // PLACEHOLDER: replace with the final *.vercel.app URL after first deploy
   url: 'https://sahibrzazade-portfolio.vercel.app',
-  // PLACEHOLDER: final role/title
   title: 'Sahib Rzazade — Software Developer',
-  // PLACEHOLDER: final one-line pitch
   description:
     'Portfolio of Sahib Rzazade: selected projects, experience and skills.',
   author: 'Sahib Rzazade',
@@ -41,7 +38,7 @@ export const sections = {
 /** Target of the skip-to-content link. */
 export const MAIN_CONTENT_ID = 'main-content';
 
-/** Header navigation, in page order. Add an entry when its section lands. */
+/** Header navigation, in page order. */
 export const nav: SectionMeta[] = [
   sections.about,
   sections.projects,
@@ -60,7 +57,6 @@ export const ui = {
     windowTitle: '~/portfolio — zsh',
     command: 'whoami',
     projectsCta: 'View projects',
-    cvCta: 'Download CV',
   },
   projectCard: {
     stackLabel: 'Tech stack',
@@ -77,11 +73,8 @@ export const ui = {
     present: 'Present',
   },
   contact: {
-    // PLACEHOLDER: final call to action
     intro:
-      'Open to new opportunities and collaborations. The fastest way to reach me is email.',
-    emailLabel: 'email',
-    locationLabel: 'location',
+      'Open to new opportunities and collaborations. The fastest way to reach me is LinkedIn.',
   },
   footer: {
     builtWith: 'Built with Next.js and Tailwind CSS.',

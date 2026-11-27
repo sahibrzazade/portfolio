@@ -77,17 +77,10 @@ describe('content', () => {
   });
 
   it('uses root-relative public paths', () => {
-    const paths = [
-      ...(profile.cvPath === null ? [] : [profile.cvPath]),
-      ...projects.flatMap((project) => project.image ?? []),
-    ];
+    const paths = projects.flatMap((project) => project.image ?? []);
     for (const path of paths) {
       expect(path).toMatch(/^\/[^/]/);
     }
-  });
-
-  it('has a plausible contact email', () => {
-    expect(profile.email).toMatch(/^[^\s@]+@[^\s@]+\.[^\s@]+$/);
   });
 
   it('only references tech ids that exist in the registry', () => {
