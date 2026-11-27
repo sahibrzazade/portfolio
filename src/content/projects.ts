@@ -6,16 +6,14 @@ export type Project = {
   description: string;
   stack: TechId[];
   links: { demo?: string; repo?: string };
-  /** Path under `public/`, e.g. `/images/projects/cartly.png`. */
+  /** Path under `public/`, e.g. `/screenshots/e-commerce-app.png`. */
   image?: string;
-  featured: boolean;
 };
 
 export const projects: Project[] = [
   {
     slug: 'cartly',
     title: 'Cartly',
-    // PLACEHOLDER: final description
     description:
       'A responsive e-commerce app with product browsing, cart, wishlist and checkout, backed by Firebase.',
     stack: [
@@ -31,12 +29,11 @@ export const projects: Project[] = [
       demo: 'https://e-commerce-cartly.vercel.app/',
       repo: 'https://github.com/sahibrzazade/e-commerce-app',
     },
-    featured: true,
+    image: '/screenshots/e-commerce-app.png',
   },
   {
     slug: 'screenlog',
     title: 'Screenlog',
-    // PLACEHOLDER: final description
     description:
       'A watch-logging app for logging and rating movies and TV shows, with full season-level support for series.',
     stack: [
@@ -51,12 +48,11 @@ export const projects: Project[] = [
       demo: 'https://screenlog-app.vercel.app/',
       repo: 'https://github.com/sahibrzazade/screenlog-app',
     },
-    featured: true,
+    image: '/screenshots/screenlog-app.png',
   },
   {
     slug: 'task-management-api',
     title: 'Task Management API',
-    // PLACEHOLDER: final description
     description:
       'A REST API for task management with JWT auth, a PostgreSQL database via Prisma, and Swagger docs.',
     stack: [
@@ -70,12 +66,10 @@ export const projects: Project[] = [
       'vitest',
     ],
     links: { repo: 'https://github.com/sahibrzazade/task-management-backend' },
-    featured: true,
   },
   {
     slug: 'pomodoro-tracker',
     title: 'Pomodoro Tracker',
-    // PLACEHOLDER: final description
     description:
       'A client-only Pomodoro timer with session history and stats. No backend, no account: everything lives in the browser.',
     stack: [
@@ -90,6 +84,6 @@ export const projects: Project[] = [
       demo: 'https://pomodoro-tracker-vert.vercel.app',
       repo: 'https://github.com/sahibrzazade/pomodoro-tracker',
     },
-    featured: false,
+    image: '/screenshots/pomodoro-app.png',
   },
 ];

@@ -5,7 +5,6 @@ export type SkillGroup = {
   items: TechId[];
 };
 
-// PLACEHOLDER: review groups and items
 export const skills: SkillGroup[] = [
   { title: 'Languages', items: ['typescript', 'javascript'] },
   {

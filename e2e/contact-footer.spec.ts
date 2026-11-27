@@ -17,18 +17,6 @@ test.beforeEach(async ({ page }) => {
   await page.goto('/');
 });
 
-test('contact shows a mailto link for the email', async ({ page }) => {
-  const email = contact(page).getByRole('link', { name: profile.email });
-
-  await expect(email).toHaveAttribute('href', `mailto:${profile.email}`);
-  await expect(email).not.toHaveAttribute('target', /.*/);
-  await expectTouchTarget(email);
-});
-
-test('contact shows the location', async ({ page }) => {
-  await expect(contact(page)).toContainText(profile.location);
-});
-
 for (const social of profile.socials) {
   test(`contact links to ${social.label} in a new tab`, async ({ page }) => {
     const link = contact(page).getByRole('link', {

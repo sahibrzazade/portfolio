@@ -29,9 +29,6 @@ export function Experience() {
             </p>
             <h3 className="mt-1 text-lg font-semibold">{entry.role}</h3>
             <p className="font-mono text-sm text-accent">{entry.company}</p>
-            <p className="mt-2 max-w-2xl text-sm text-muted-foreground sm:text-base">
-              {entry.summary}
-            </p>
           </li>
         ))}
       </ol>

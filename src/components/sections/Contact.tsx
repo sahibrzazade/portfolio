@@ -19,35 +19,23 @@ export function Contact() {
   const section = sections.contact;
   const copy = ui.contact;
 
-  const rows: Row[] = [
-    {
-      key: 'email',
-      label: copy.emailLabel,
-      value: (
-        <a href={`mailto:${profile.email}`} className={link}>
-          {profile.email}
-        </a>
-      ),
-    },
-    ...profile.socials.map((social) => ({
-      key: social.href,
-      label: social.label.toLowerCase(),
-      value: (
-        <a
-          href={social.href}
-          target="_blank"
-          rel="noopener noreferrer"
-          className={link}
-        >
-          <span className="sr-only">{social.label}: </span>
-          {displayUrl(social.href)}
-          <span aria-hidden="true">↗</span>
-          <span className="sr-only"> {ui.projectCard.newTab}</span>
-        </a>
-      ),
-    })),
-    { key: 'location', label: copy.locationLabel, value: profile.location },
-  ];
+  const rows: Row[] = profile.socials.map((social) => ({
+    key: social.href,
+    label: social.label.toLowerCase(),
+    value: (
+      <a
+        href={social.href}
+        target="_blank"
+        rel="noopener noreferrer"
+        className={link}
+      >
+        <span className="sr-only">{social.label}: </span>
+        {displayUrl(social.href)}
+        <span aria-hidden="true">↗</span>
+        <span className="sr-only"> {ui.projectCard.newTab}</span>
+      </a>
+    ),
+  }));
 
   return (
     <section
